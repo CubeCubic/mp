@@ -271,6 +271,8 @@ el('label', {}, 'Artist'),
 (trackEditRefs.artist = el('input', { type: 'text' })),
 el('label', {}, 'Lyrics'),
 (trackEditRefs.lyrics = el('textarea', {})),
+el('label', {}, 'Notes (admin only)'),
+(trackEditRefs.notes = el('textarea', {})),
 el('label', {}, 'Album'),
 (trackEditRefs.album = el('select', {})),
 el('label', {}, 'Audio URL'),
@@ -311,6 +313,7 @@ if (newAudioUrl !== (trackBeingEdited.audioUrl || '')) {
 trackBeingEdited.title = newTitle;
 trackBeingEdited.artist = (trackEditRefs.artist.value || '').trim();
 trackBeingEdited.lyrics = (trackEditRefs.lyrics.value || '').toString();
+trackBeingEdited.notes = (trackEditRefs.notes.value || '').toString();
 trackBeingEdited.albumId = trackEditRefs.album.value || '';
 trackBeingEdited.audioUrl = newAudioUrl;
 trackBeingEdited.coverUrl = (trackEditRefs.coverUrl.value || '').trim();
@@ -326,6 +329,7 @@ fillAlbumSelects();
 trackEditRefs.title.value = track.title || '';
 trackEditRefs.artist.value = track.artist || '';
 trackEditRefs.lyrics.value = track.lyrics || '';
+trackEditRefs.notes.value = track.notes || '';
 trackEditRefs.album.value = track.albumId || '';
 trackEditRefs.audioUrl.value = track.audioUrl || '';
 trackEditRefs.coverUrl.value = track.coverUrl || '';
@@ -365,6 +369,7 @@ const form = e.currentTarget;
 const title = form.elements['title'].value || 'Untitled';
 const artist = form.elements['artist'].value || '';
 const lyrics = form.elements['lyrics'].value || '';
+const notes = form.elements['notes'] ? form.elements['notes'].value : '';
 const albumId = form.elements['album'] ? form.elements['album'].value : '';
 const audioUrl = form.elements['audioUrl'] ? form.elements['audioUrl'].value.trim() : '';
 const coverUrl = form.elements['coverUrl'] ? form.elements['coverUrl'].value.trim() : '';
@@ -377,7 +382,7 @@ if (audioUrl) {
   duration = await fetchAudioDuration(audioUrl);
   if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '+ ტრეკის დამატება'; }
 }
-const track = { id, title, artist, lyrics, albumId, audioUrl, coverUrl, hidden: false };
+const track = { id, title, artist, lyrics, notes, albumId, audioUrl, coverUrl, hidden: false };
 if (duration) track.duration = duration;
 tracks.push(track);
 form.reset();
